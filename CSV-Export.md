@@ -26,4 +26,4 @@ if (const auto saved = writer.saveTo(path); !saved)
 
 `CsvOptions::forExcel(languageCode)` turns the BOM on and picks the separator Excel expects: `;` where the decimal separator is a comma (Polish, German), `,` otherwise. Format numbers for the same language — for example `domain::formatAmount(..., languageCode, false)` — so `12,50` and `;` go together.
 
-Combine with a save dialog: TODO.
+Combine with a save dialog: [File Dialogs and Printing](File-Dialogs-and-Printing).
