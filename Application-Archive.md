@@ -4,7 +4,7 @@ Headers: `stapik/archive/*.hpp`.
 
 One ZIP file with everything an application keeps: the document, the settings and the cloud files (assets). To the user it is a single operation — *Back up the whole application…* and *Restore the whole application…*.
 
-Shared labels: `menu.file.exportArchive`, `menu.file.importArchive`, and `dialog.archive.import.*` for the confirmation before a restore. The menu items belong to the app (as with TODO).
+Shared labels: `menu.file.exportArchive`, `menu.file.importArchive`, and `dialog.archive.import.*` for the confirmation before a restore. The menu items belong to the app (as with [backups](Documents-and-Backups)).
 
 ## Contents
 
