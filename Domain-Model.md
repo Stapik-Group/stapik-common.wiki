@@ -38,7 +38,7 @@ formatAmount(350, 2, "pl", false);              // "3,50"
 parseAmount("1 234,56", 2);                     // std::optional<int64_t> 123456
 ```
 
-`numberFormatFor(lang)` gives decimal/group separators. `parseAmount` accepts `12,50`, `12.50`, `1 234,56`, `1.234,56` and rejects more fraction digits than `decimalPlaces`. The matching input widget is TODO).
+`numberFormatFor(lang)` gives decimal/group separators. `parseAmount` accepts `12,50`, `12.50`, `1 234,56`, `1.234,56` and rejects more fraction digits than `decimalPlaces`. The matching input widget is [MoneyEntry](Input-Widgets-and-Lists#moneyentry).
 
 ## Months, years, ranges
 
@@ -49,7 +49,7 @@ parseAmount("1 234,56", 2);                     // std::optional<int64_t> 123456
 | `DateRange(first, last)` | inclusive calendar days; `ofMonth`, `dayCount`, `contains`, `overlaps`, `intersection`, `months()` |
 | `YearRange(first, last)` | whole years; `contains(year/month)`, `overlaps`, `intersection`, `months()`, `days()` |
 
-Constructors throw `std::invalid_argument` for unsupported values or `last < first`. `YearMonth` is the natural *partition key* for TODO (`sync::partitionKeyForYear`).
+Constructors throw `std::invalid_argument` for unsupported values or `last < first`. `YearMonth` is the natural *partition key* for [cloud partitions](Cloud-Sync#partitions) (`sync::partitionKeyForYear`).
 
 ```cpp
 for (const YearMonth& m : YearMonthRange(YearMonth(2026, 1), YearMonth(2026, 6))) { ... }
@@ -57,8 +57,8 @@ for (const YearMonth& m : YearMonthRange(YearMonth(2026, 1), YearMonth(2026, 6))
 
 ## Categories
 
-`Category { id, name, color }` with `CategoryColor`: `Red, Orange, Yellow, Green, Teal, Blue, Purple, Pink, Brown, Gray`. Helpers: `allCategoryColors()`, `categoryColorId()`, `categoryColorFromId()`, `categoryColorNameKey()` (translation key), `categoryColorCssClass()` → `stapik-category-<id>`. Every color has a matching CSS rule in the common themes; use TODO to display one.
+`Category { id, name, color }` with `CategoryColor`: `Red, Orange, Yellow, Green, Teal, Blue, Purple, Pink, Brown, Gray`. Helpers: `allCategoryColors()`, `categoryColorId()`, `categoryColorFromId()`, `categoryColorNameKey()` (translation key), `categoryColorCssClass()` → `stapik-category-<id>`. Every color has a matching CSS rule in the common themes; use [CategoryChip](UI-Overview#widgets) to display one.
 
 ## Identifiers
 
-`generateId()` (16 hex chars) and `generateUuid()` (UUID v4): see TODO.
+`generateId()` (16 hex chars) and `generateUuid()` (UUID v4): see [Core Utilities](Core-Utilities#identifiers).
