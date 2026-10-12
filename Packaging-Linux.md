@@ -57,4 +57,4 @@ Libraries of the build machine are bundled, glibc is not: build on the oldest di
 
 ## DEB
 
-`cpack` inside a build directory produces a `.deb`; dependencies are discovered with `dpkg-shlibdeps`, so build in an image of the target distribution (this is what TODO does).
+`cpack` inside a build directory produces a `.deb`; dependencies are discovered with `dpkg-shlibdeps`, so build in an image of the target distribution (this is what [CI](CI-and-Releases) does).
