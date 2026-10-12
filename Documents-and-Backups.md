@@ -32,7 +32,7 @@ stapik::document::DocumentFile<Budget> file(path, std::move(migrator) /*, clock 
 | `load()` | `LoadResult<T>` | reads the managed file; a corrupted file is **quarantined** |
 | `save(doc)` | `FileResult` | atomic; rotates backups first |
 | `exportTo(doc, path)` / `importFrom(path)` | `FileResult` / `LoadResult<T>` | any path; `importFrom` never moves files |
-| `serialize(doc)` / `deserialize(text, origin)` | `std::string` / `LoadResult<T>` | the file text without touching disk (used by TODO) |
+| `serialize(doc)` / `deserialize(text, origin)` | `std::string` / `LoadResult<T>` | the file text without touching disk (used by [archives](Application-Archive) |
 | `listBackups()` | `std::vector<BackupInfo>` | newest first |
 | `loadBackup(info)` | `LoadResult<T>` | like `importFrom` |
 | `setBackupCount(n)` | | default 1; 0 turns backups off |
