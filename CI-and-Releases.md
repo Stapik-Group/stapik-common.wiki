@@ -53,4 +53,4 @@ Tests run before packaging — a failing test stops publishing. The package vers
 
 ## Sanitizers in CI
 
-Pass `-DSTAPIK_ENABLE_ASAN=ON` etc. through `cmake-args` (TODO).
+Pass `-DSTAPIK_ENABLE_ASAN=ON` etc. through `cmake-args` ([Quality and Testing](Quality-and-Testing)).
