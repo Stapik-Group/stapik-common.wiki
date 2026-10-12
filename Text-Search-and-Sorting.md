@@ -49,4 +49,4 @@ Only Polish has its own alphabet. English, German (`ä`=`a`, DIN 5007-1) and Fre
 
 ## Used by
 
-TODO: column sorting uses `Collation`, the query filter uses folding. `SearchEntry` only debounces the typed query.
+[`ListColumnView`](Input-Widgets-and-Lists#listcolumnview): column sorting uses `Collation`, the query filter uses folding. `SearchEntry` only debounces the typed query.
