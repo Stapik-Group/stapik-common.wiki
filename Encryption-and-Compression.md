@@ -2,7 +2,7 @@
 
 Headers: `stapik/crypto/PayloadCipher.hpp`, `stapik/cloud/EncryptedCloudStorage.hpp`, `stapik/cloud/CompressedCloudStorage.hpp`.
 
-Both are transparent decorators created by `createCloudStorage()` — apps using TODO need no changes.
+Both are transparent decorators created by `createCloudStorage()` — apps using [`CloudSession`](Cloud-Sync) need no changes.
 
 ## End-to-end encryption
 
