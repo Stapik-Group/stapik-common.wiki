@@ -33,7 +33,7 @@ StandardMenu::installShortcuts(*application);
 
 Empty menus are left out. The library registers the actions for settings, about, log, tutorial, undo/redo and quit; **the cloud actions `win.connect` and `win.sync` (and anything you add) are yours to implement** on the window.
 
-`StandardMenuOptions`: `cloudItems`, `undoRedoItems`, `aboutItem`, `logItem`, `settingsItem` (all `true`), `tutorialDirectory` (empty = no Tutorial item), `themes` (registry; enables the theme row), `undoStack`. `menu.settings()` is the `SettingsLayout` (TODO).
+`StandardMenuOptions`: `cloudItems`, `undoRedoItems`, `aboutItem`, `logItem`, `settingsItem` (all `true`), `tutorialDirectory` (empty = no Tutorial item), `themes` (registry; enables the theme row), `undoStack`. `menu.settings()` is the `SettingsLayout` ([Settings Window and Themes](Settings-Window-and-Themes)).
 
 Shortcuts installed by `installShortcuts`: **Ctrl+Z** undo, **Ctrl+Shift+Z** redo, **Ctrl+Q** quit, **F1** tutorial.
 
@@ -51,12 +51,12 @@ All are subclasses of `StapikDialog` (consistent margins, Cancel/OK buttons, def
 | `showTextInputDialog(parent, TextInputDialogOptions{title, label, initialText, placeholder, confirmLabel, allowEmpty}, onAccept(text))` | one-line input; OK disabled when empty unless `allowEmpty` |
 | `showConnectDialog(parent, prefill, onConfirmed(config))` | cloud URL, API key, optional E2E passphrase, "check connection" button (runs `checkConnection` in the background), URL hints for http / invalid |
 | `showRestoreBackupDialog(...)` | [Documents and Backups](Documents-and-Backups) |
-| `showSettingsDialog(parent, layout)` | TODO |
+| `showSettingsDialog(parent, layout)` | [Settings Window and Themes](Settings-Window-and-Themes) |
 | `showAboutDialog(parent[, appInfo])` | name, version, author, repository |
 | `showUpdateAvailableDialog(parent, appInfo, release)` | [Application Lifecycle](Application-Lifecycle#update-checker) |
 | `showLogViewerDialog(parent)` | [Logging](Logging) |
-| `showTutorialWindow(parent, dir[, chapter])` | TODO |
-| `showOpenFileDialog` / `showSaveFileDialog` / `showSelectFolderDialog` | TODO |
+| `showTutorialWindow(parent, dir[, chapter])` | [Tutorial and Markdown](Tutorial-and-Markdown) |
+| `showOpenFileDialog` / `showSaveFileDialog` / `showSelectFolderDialog` | [File Dialogs and Printing](File-Dialogs-and-Printing) |
 | `openInBrowser(url)` | open a link with the system handler |
 
 To write your own: derive from `StapikDialog` and show it with `showAutoDeletingDialog<MyDialog>(parent, …)`.
@@ -65,17 +65,17 @@ To write your own: derive from `StapikDialog` and show it with `showAutoDeleting
 
 | Widget | What it is |
 |--------|------------|
-| `MoneyEntry`, `DatePicker`, `MonthPicker`, `SearchEntry` | inputs — TODO |
-| `ListColumnView<T>` | searchable, sortable list — TODO |
+| `MoneyEntry`, `DatePicker`, `MonthPicker`, `SearchEntry` | inputs — [Input Widgets and Lists](Input-Widgets-and-Lists) |
+| `ListColumnView<T>` | searchable, sortable list — [Input Widgets and Lists](Input-Widgets-and-Lists) |
 | `StatusIndicator` | a label showing a `SyncStatus` (CSS class `stapik-sync-*`, text `sync.status.*`) |
 | `CategoryChip` | colored label for a `domain::Category` (`stapik-category-<color>`) |
 | `EmptyState` | icon + title + description + optional action button (`signalAction`), keys instead of text; defaults `folder-open-symbolic` / `emptyState.noData` |
 | `SectionHeader` | title (key or literal) with `addAction(widget)` on the right |
-| `MarkdownView` | read-only rendering of a parsed TODO document, emits `signalLinkActivated` |
+| `MarkdownView` | read-only rendering of a parsed [Markdown](Tutorial-and-Markdown) document, emits `signalLinkActivated` |
 | `CalendarButton` | base class of the date/month pickers (menu button + popover calendar) |
 
 ## Styling
 
-`AppStyleProvider` loads the CSS of the selected theme and applies the font scale; `StapikApplication` owns one. See TODO.
+`AppStyleProvider` loads the CSS of the selected theme and applies the font scale; `StapikApplication` owns one. See [Settings Window and Themes](Settings-Window-and-Themes#themes).
 
 CSS classes used by the library and available to your own CSS: `stapik-sync-idle|syncing|offline|conflict|error`, `stapik-category-<color>`, `stapik-amount-invalid`.
