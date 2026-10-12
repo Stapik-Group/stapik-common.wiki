@@ -29,6 +29,6 @@
 
 ## Where to start
 
-1. New to the library: TODO
-2. Want the big picture: TODO
-3. Building an app: TODO
+1. New to the library: [Getting Started](https://github.com/Stapik-Group/stapik-common/wiki/Getting-Started)
+2. Want the big picture: [Architecture Overview](https://github.com/Stapik-Group/stapik-common/wiki/Architecture-Overview)
+3. Building an app: [Application Lifecycle](https://github.com/Stapik-Group/stapik-common/wiki/Application-Lifecycle)
