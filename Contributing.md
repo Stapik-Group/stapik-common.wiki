@@ -39,6 +39,5 @@ stapik-common/
 
 ## Documentation (this wiki)
 
-- Pages live in the wiki repository, English `Name.md` and Polish `PL-Name.md`. Change both in the same commit.
+- Pages live in the wiki repository, English `Name.md`.
 - Every statement should be checkable in the headers; when you change behavior, update the page. Link to other pages with `[Text](Page-Name)`.
-- Keep the first line of each page as the language switch (`🇬🇧 English · 🇵🇱 [Polski](PL-Name)`).
