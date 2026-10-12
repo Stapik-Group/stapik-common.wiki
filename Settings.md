@@ -1,6 +1,6 @@
 # Settings
 
-Headers: `stapik/settings/*.hpp`. UI for settings: TODO.
+Headers: `stapik/settings/*.hpp`. UI for settings: [Settings Window and Themes](Settings-Window-and-Themes).
 
 ## SettingsStore
 
@@ -16,7 +16,7 @@ auto saved = store.save();                     // FileResult, atomic
 
 - File format: `{ "version": <schema>, "settings": { "<key>": <value>, … } }`.
 - `get<T>(key, default)` returns the default if the key is missing **or** has the wrong type (the mismatch is logged).
-- `contains`, `remove`, `serialize()`, `replaceFromText(text)` (used by TODO), `reset()`.
+- `contains`, `remove`, `serialize()`, `replaceFromText(text)` (used by [archive restore](Application-Archive)), `reset()`.
 - A corrupted or structurally invalid file is moved aside to `<file>.corrupt` and the status is `Corrupted`; the app starts with defaults.
 - A file with a **newer** schema version is read; a warning is logged and the newer version number is kept so a downgrade does not rewrite it as older.
 
@@ -24,7 +24,7 @@ auto saved = store.save();                     // FileResult, atomic
 
 `stapik::settings::appSettingsStore(appName)` returns the shared store for `<config dir>/settings.json` (`AppContext::instance().settings()` wraps it). `resetAppSettings(appName)` resets it and moves legacy `locale.txt` / `theme.txt` aside; `importLegacyTextSetting()` imports such a one-line file once.
 
-Keys used by the library: `locale`, `theme`, `fontScale`, `window.*`, `update.*`, plus the last-directory keys chosen by the app (see TODO). `reset()` moves the file aside as `settings.json.bak`.
+Keys used by the library: `locale`, `theme`, `fontScale`, `window.*`, `update.*`, plus the last-directory keys chosen by the app (see [File Dialogs and Printing](File-Dialogs-and-Printing)). `reset()` moves the file aside as `settings.json.bak`.
 
 ## ObservableSetting
 
