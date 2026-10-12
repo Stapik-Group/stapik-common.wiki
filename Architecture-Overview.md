@@ -35,28 +35,28 @@ In general lower layers do not depend on higher ones (the diagram is a simplific
 
 | Module | Purpose | Wiki page |
 |--------|---------|-----------|
-| `app` | application class, context, command line, single instance, bundled runtime | TODO |
-| `core`, `time`, `task`, `command` | `Result`, clock, background tasks, debounce, undo stack | TODO |
-| `log` | logger, sinks, memory log, rotation | TODO |
-| `storage` | atomic file, paths, directory lock, secrets, cloud config | TODO |
-| `settings` | JSON settings store + observable values | TODO |
-| `document` | versioned JSON document file, migrations, backups | TODO |
-| `archive` | ZIP + application archive | TODO |
-| `domain` | money, currency, year/month, ranges, categories, IDs | TODO |
-| `locale` | translations, plurals, dates, relative time | TODO |
-| `text`, `csv` | folding, collation, Base64, CSV | TODO |
-| `http` | `IHttpClient`, libcurl, retry, proxy | TODO |
-| `cloud`, `crypto`, `compression` | storage abstraction, assets, E2E, gzip | TODO |
-| `sync` | sync coordinator, scheduler, session | TODO |
-| `theme`, `ui` | themes, font scale, widgets, dialogs, menus, print | TODO and following |
-| `update`, `tutorial`, `markdown` | update checker, help window, Markdown subset | TODO |
+| `app` | application class, context, command line, single instance, bundled runtime | [Application Lifecycle](Application-Lifecycle) |
+| `core`, `time`, `task`, `command` | `Result`, clock, background tasks, debounce, undo stack | [Core Utilities](Core-Utilities) |
+| `log` | logger, sinks, memory log, rotation | [Logging](Logging) |
+| `storage` | atomic file, paths, directory lock, secrets, cloud config | [Storage and Files](Storage-and-Files) |
+| `settings` | JSON settings store + observable values | [Settings](Settings) |
+| `document` | versioned JSON document file, migrations, backups | [Documents and Backups](Documents-and-Backups) |
+| `archive` | ZIP + application archive | [Application Archive](Application-Archive) |
+| `domain` | money, currency, year/month, ranges, categories, IDs | [Domain Model](Domain-Model) |
+| `locale` | translations, plurals, dates, relative time | [Localization](Localization) |
+| `text`, `csv` | folding, collation, Base64, CSV | [Text Search and Sorting](Text-Search-and-Sorting), [CSV Export](CSV-Export) |
+| `http` | `IHttpClient`, libcurl, retry, proxy | [HTTP Client](HTTP-Client) |
+| `cloud`, `crypto`, `compression` | storage abstraction, assets, E2E, gzip | [Cloud Storage](Cloud-Storage), [Encryption and Compression](Encryption-and-Compression) |
+| `sync` | sync coordinator, scheduler, session | [Cloud Sync](Cloud-Sync) |
+| `theme`, `ui` | themes, font scale, widgets, dialogs, menus, print | [UI Overview](UI-Overview) and following |
+| `update`, `tutorial`, `markdown` | update checker, help window, Markdown subset | [Application Lifecycle](Application-Lifecycle), [Tutorial and Markdown](Tutorial-and-Markdown) |
 
 ## Design conventions
 
 - **Abstract at the boundary, fake in tests.** Time (`IClock`), HTTP (`IHttpClient`), cloud (`ICloudStorage`, `IAssetStorage`), secrets (`ISecretStore`) and log output (`ILogSink`) are interfaces. `tests/support/` holds fakes: `FakeClock`, `FakeHttpClient`, `FakeCloudStorage`, `FakeAssetStorage`, `FakeSecretStore`.
-- **Errors by return type.** `Result<T, E>` when the caller can act on the reason; `std::optional` when "nothing" is the whole answer; `bool` for plain outcomes; exceptions only where a layer defines them (`CloudStorageException`, `UpdateCheckException`). See TODO.
+- **Errors by return type.** `Result<T, E>` when the caller can act on the reason; `std::optional` when "nothing" is the whole answer; `bool` for plain outcomes; exceptions only where a layer defines them (`CloudStorageException`, `UpdateCheckException`). See [Core Utilities](Core-Utilities#results-and-errors).
 - **Never half-write a file.** Every persistent write goes through `writeFileAtomically()`.
-- **Documents are templates.** `DocumentFile<T>`, `SyncCoordinator<T>`, `AsyncSyncScheduler<T>`, `CloudSession<T>` work with any app document type that satisfies a small concept (see TODO).
+- **Documents are templates.** `DocumentFile<T>`, `SyncCoordinator<T>`, `AsyncSyncScheduler<T>`, `CloudSession<T>` work with any app document type that satisfies a small concept (see [Documents and Backups](Documents-and-Backups) and [Cloud Sync](Cloud-Sync)).
 - **Text is UTF-8.** Convert paths with `storage::pathText()` / `pathFromText()`, never `path::string()` (breaks on Windows).
 - **Language-aware UI.** Widgets take *translation keys* and re-render on `signalLocaleChanged`.
 
@@ -74,4 +74,4 @@ Check the header before assuming a namespace.
 - `BackgroundTaskRunner` runs work on one worker thread and delivers the result back on the main loop. `postToMainThread()` is the hand-off primitive.
 - `AsyncSyncScheduler` does network work off-thread; its signals fire on the main thread.
 - The logger serializes sink calls under its own lock.
-- Run ThreadSanitizer for anything touching these classes (TODO).
+- Run ThreadSanitizer for anything touching these classes ([Quality and Testing](Quality-and-Testing)).
