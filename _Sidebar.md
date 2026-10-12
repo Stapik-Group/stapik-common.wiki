@@ -1,7 +1,3 @@
-**[stapik-common](Home)**
-
-<details open>
-
 **Start**
 - [Getting Started](Getting-Started)
 - [Architecture Overview](Architecture-Overview)
@@ -38,5 +34,3 @@
 - [CI and Releases](CI-and-Releases)
 - [Quality and Testing](Quality-and-Testing)
 - [Contributing](Contributing)
-
-</details>
