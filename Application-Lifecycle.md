@@ -48,8 +48,8 @@ Useful members: `appInfo()`, `commandLine()`, `styleProvider()`, `themes()`, `re
 `AppContext::initialize(appInfo)` is called by the application class early. It:
 
 - stores the `AppInfo` and exposes the shared `SettingsStore` (`AppContext::instance().settings()`),
-- prepares logging: file sink, in-memory log, GLib bridge — see TODO,
-- on Windows calls `prepareWindowsRuntime()` (bundled GLib/GTK paths, pixbuf loaders cache, Cairo renderer) — see TODO.
+- prepares logging: file sink, in-memory log, GLib bridge — see [Logging](Logging),
+- on Windows calls `prepareWindowsRuntime()` (bundled GLib/GTK paths, pixbuf loaders cache, Cairo renderer) — see [Packaging Windows](Packaging-Windows).
 
 Do **not** touch settings, `AppPaths` or `LocaleManager` before `run()`: command-line options like `--data-dir` would no longer take effect.
 
@@ -100,7 +100,7 @@ Nothing is downloaded or installed; the dialog offers to open the release page.
 
 - The repository comes from `AppInfo::repositoryUrl`.
 - `AppInfo::version` is compared (SemVer 2.0, optional leading `v`) with the tag of `releases/latest` from `api.github.com`. Drafts and prereleases are not offered. Non-SemVer on either side → check skipped with a warning.
-- Runs in the background through the shared TODO (response limit 2 MiB).
+- Runs in the background through the shared [HTTP client](HTTP-Client) (response limit 2 MiB).
 - At most once per 24 h (`UpdateChecker::CHECK_INTERVAL`); each version is announced once. A failed lookup is not counted.
 
 | Setting key | Meaning |
@@ -125,4 +125,4 @@ All are `std::string_view` constants. `app::userAgentOf(info)` builds `<internal
 
 ## Resources lookup
 
-`AppPaths::resourcesDir()` is `resources/` next to the executable, otherwise `../resources`. Common resources (locales, themes, currencies) are searched in this order by `AppPaths::commonResourcesDir()`: `<exe dir>/resources/stapik-common`, `<exe dir>/../share/stapik-common`, then the source tree path compiled in as `STAPIK_COMMON_SOURCE_RESOURCES_DIR` (development builds). See TODO.
+`AppPaths::resourcesDir()` is `resources/` next to the executable, otherwise `../resources`. Common resources (locales, themes, currencies) are searched in this order by `AppPaths::commonResourcesDir()`: `<exe dir>/resources/stapik-common`, `<exe dir>/../share/stapik-common`, then the source tree path compiled in as `STAPIK_COMMON_SOURCE_RESOURCES_DIR` (development builds). See [Storage and Files](Storage-and-Files).
