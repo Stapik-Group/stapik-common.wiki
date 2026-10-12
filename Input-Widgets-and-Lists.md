@@ -63,11 +63,11 @@ searchEntry.signalQueryChanged().connect([&] { list.setQuery(searchEntry.query()
 |------|--------------|
 | `addColumn({titleKey, text, expand})` | adds a column; the title is a translation key and follows the language |
 | `setItems`, `append`, `clear` | replace / extend / empty the content |
-| `setSearchText(fn)` + `setQuery(text)` | show only items whose text contains the query, ignoring case and diacritics (TODO) |
+| `setSearchText(fn)` + `setQuery(text)` | show only items whose text contains the query, ignoring case and diacritics ([folding](Text-Search-and-Sorting)) |
 | `setPredicate(fn)` | extra filter, combined with the query |
 | `selectedItem()` | selected item or null |
 | `visibleCount()` / `totalCount()` | after / before filtering |
 | `signalActivated`, `signalSelectionChanged` | events |
 | `columnView()` | the underlying `Gtk::ColumnView` for custom columns |
 
-Clicking a column title sorts by that column's text using the current language's TODO. Columns show text only; for a `CategoryChip`, a button etc. build the column by hand on `columnView()`.
+Clicking a column title sorts by that column's text using the current language's [collation](Text-Search-and-Sorting#sorting). Columns show text only; for a `CategoryChip`, a button etc. build the column by hand on `columnView()`.
