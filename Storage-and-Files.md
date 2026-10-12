@@ -78,8 +78,8 @@ secrets.remove("service", "account");
 
 | File | Location | Written by |
 |------|----------|------------|
-| `settings.json` | config dir | TODO |
+| `settings.json` | config dir | [SettingsStore](Settings) |
 | `config.json` | config dir | cloud connection |
-| document file (+ `.bak`, `.bak.N`, `.corrupt-<time>`) | app-chosen | TODO |
+| document file (+ `.bak`, `.bak.N`, `.corrupt-<time>`) | app-chosen | [DocumentFile](Documents-and-Backups) |
 | `stapik.log`, `.log.1`–`.4` | cache dir | [Logging](Logging) |
-| asset cache | app-chosen | TODO |
+| asset cache | app-chosen | [AssetCache](Cloud-Storage#asset-cache) |
