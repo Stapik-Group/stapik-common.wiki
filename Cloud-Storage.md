@@ -13,7 +13,7 @@ config.isEndToEndEncrypted();   // passphrase set
 config.urlStatus();             // ApiUrlStatus: Empty | Invalid | Insecure (http://) | Secure (https://)
 ```
 
-`normalizedApiUrl()` trims whitespace and trailing `/`. Plain `http://` is **allowed** but logged as a warning every time a client is created (the API key and documents would travel unencrypted), and the connect dialog shows a hint. Persistence: TODO.
+`normalizedApiUrl()` trims whitespace and trailing `/`. Plain `http://` is **allowed** but logged as a warning every time a client is created (the API key and documents would travel unencrypted), and the connect dialog shows a hint. Persistence: [Storage and Files](Storage-and-Files#cloud-connection-config--cloudstorageconfigstorage).
 
 `checkConnection(config, http)` → `Result<void, ConnectionError>` with `ConnectionErrorKind` `Unreachable`, `InvalidApiKey`, `UnexpectedStatus` (+ `httpStatus`, `detail`); used by the connect dialog.
 
@@ -42,7 +42,7 @@ Partitions are independent named documents in the same slot (for example one per
 CompressedCloudStorage ─► EncryptedCloudStorage (only with a passphrase) ─► CloudStorageClient
 ```
 
-Each decorator derives from `TransformingCloudStorage`, which applies `seal()` on writes and `open()` on reads to the main document and to every partition. See TODO.
+Each decorator derives from `TransformingCloudStorage`, which applies `seal()` on writes and `open()` on reads to the main document and to every partition. See [Encryption and Compression](Encryption-and-Compression).
 
 ## IAssetStorage — binary files
 
@@ -73,4 +73,4 @@ A `BINARY_COLLECTION` slot (`/api/v1/assets/<slotKey>`). Same address and API ke
 | `CloudDecryptionException` | wrong passphrase, tampered or unsupported data |
 | `AssetTooLargeException`, `AssetTransferCancelledException` | asset-specific |
 
-Sync catches `CloudStorageException` and turns it into an *offline* outcome — see TODO.
+Sync catches `CloudStorageException` and turns it into an *offline* outcome — see [Cloud Sync](Cloud-Sync).
