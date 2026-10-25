@@ -7,14 +7,14 @@ Templates: `cmake/templates/github/pull-request.yml`, `release.yml`. stapik-comm
 ## Branch and release flow
 
 ```
-features/xyz  ──►  develop  ──►  main  ──►  tag vX.Y.Z (a published release)
+features/xyz  ──►  develop  ──►  master  ──►  tag vX.Y.Z (a published release)
 ```
 
 | Event | What happens |
 |-------|--------------|
 | push to any branch | nothing |
-| pull request `develop` → `main` / `master` | build + tests on Linux and Windows |
-| merge into `main` / `master` | nothing |
+| pull request `develop` → `master` (or `main`) | build + tests on Linux and Windows |
+| merge into `master` / `main` | nothing |
 | release published (creates its tag) | `.deb` per image, Windows installer and portable ZIP are attached to the release |
 
 "Nothing" simply means no trigger: apps must not add a `push` trigger.
@@ -53,4 +53,18 @@ Tests run before packaging — a failing test stops publishing. The package vers
 
 ## Sanitizers in CI
 
-Pass `-DSTAPIK_ENABLE_ASAN=ON` etc. through `cmake-args` ([Quality and Testing](Quality-and-Testing)).
+Pass `-DSTAPIK_ENABLE_ASAN=ON` etc. through `cmake-args` ([Quality and Testing](Quality-and-Testing)), for example `-DSTAPIK_ENABLE_ASAN=ON -DSTAPIK_ENABLE_UBSAN=ON`, from a separate caller workflow.
+
+## CI of stapik-common itself
+
+`.github/workflows/ci.yml` checks the library on pull requests from `develop` to `main` / `master` and on release tags:
+
+| Job | What it does |
+|-----|--------------|
+| `test` | build with warnings and `ctest` on Ubuntu |
+| `windows-build` | build and `ctest` on Windows (MSYS2 UCRT64), so the Windows specific code is covered by tests |
+| `sanitizers` | `ctest` of a build with AddressSanitizer and UBSan, and of a build with ThreadSanitizer |
+| `coverage` | `ctest` of an instrumented build; the `gcovr` report is uploaded as the `coverage-report` artifact |
+| `release` | packages the library once `test` has passed (tags only) |
+
+The sanitizer jobs use the options described in [Quality and Testing](Quality-and-Testing). Suppression files in `.github/sanitizers/` keep out what the library cannot fix: `lsan.supp` ignores leaks reported from the graphics stack (fontconfig, pango, cairo, gtk, X11), `tsan.supp` ignores races reported inside GLib, which is not instrumented, so ThreadSanitizer cannot see its internal synchronization. ThreadSanitizer is the job that watches the threads of `BackgroundTaskRunner`, `AsyncSyncScheduler` and the `MainThread` hand-off.

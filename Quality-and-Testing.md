@@ -25,6 +25,8 @@ ctest --test-dir build --output-on-failure
 | `SyncTestDocument` | a minimal `SyncableDocument` |
 | `pumpFor(ms)` / `pumpUntil(cond, timeout = 3 s)` (`MainLoopPump.hpp`) | run the GLib main loop so background-task / debounce callbacks fire |
 | `ScopedEnvironment` | changes an environment variable (e.g. `XDG_*_HOME`) for one test and restores it |
+| `setEnvironment(name, value)` (`Environment.hpp`) | sets or removes an environment variable on every platform (Windows has no `setenv`) |
+| `createTemporaryDirectory(prefix)` / `TemporaryDirectory` (`TemporaryDirectory.hpp`) | a fresh directory under the system temp directory; `TemporaryDirectory` removes it on destruction |
 | `thrownMessage<Exc>(fn)` | the `what()` of the exception `fn` throws |
 
 The helpers live in namespace `stapik::test`.
@@ -52,7 +54,11 @@ cmake -S . -B build-tsan -DSTAPIK_COMMON_BUILD_TESTS=ON -DSTAPIK_ENABLE_TSAN=ON
 cmake --build build-tsan && ctest --test-dir build-tsan --output-on-failure
 ```
 
-Run **TSan** for threaded code: `BackgroundTaskRunner`, `AsyncSyncScheduler`, the `MainThread` hand-off.
+Run **TSan** for threaded code: `BackgroundTaskRunner`, `ThreadPool`, `AsyncSyncScheduler`, the `MainThread` hand-off.
+
+### In CI
+
+The `sanitizers` and `coverage` jobs of `.github/workflows/ci.yml` run these configurations on every pull request from `develop`, and a `windows-build` job runs the same suite on Windows; see [CI and Releases](CI-and-Releases#ci-of-stapik-common-itself). The tests do not use POSIX only calls, so the suite is portable: tests that need POSIX behavior (permissions, an unsearchable directory, `flock`) skip themselves on Windows.
 
 ### Coverage
 

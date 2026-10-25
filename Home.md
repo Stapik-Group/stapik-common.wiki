@@ -9,7 +9,7 @@
 | Area | What it gives you | Page |
 |------|-------------------|------|
 | Application shell | `StapikApplication`, command line, single instance, window state, update check | [Application Lifecycle](Application-Lifecycle) |
-| Core utilities | `Result`, clock, background tasks, debounce, undo/redo, Base64, gzip, IDs | [Core Utilities](Core-Utilities) |
+| Core utilities | `Result`, clock, background tasks on a shared thread pool, cancellation, debounce, undo/redo, Base64, gzip, IDs | [Core Utilities](Core-Utilities) |
 | Logging | sinks, in-memory log, log file rotation, log viewer | [Logging](Logging) |
 | Storage | atomic writes, app paths, directory lock, secret store | [Storage and Files](Storage-and-Files) |
 | Settings | `SettingsStore`, `ObservableSetting` | [Settings](Settings) |

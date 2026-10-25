@@ -17,7 +17,7 @@ auto saved = store.save();                     // FileResult, atomic
 - File format: `{ "version": <schema>, "settings": { "<key>": <value>, … } }`.
 - `get<T>(key, default)` returns the default if the key is missing **or** has the wrong type (the mismatch is logged).
 - `contains`, `remove`, `serialize()`, `replaceFromText(text)` (used by [archive restore](Application-Archive)), `reset()`.
-- A corrupted or structurally invalid file is moved aside to `<file>.corrupt` and the status is `Corrupted`; the app starts with defaults.
+- A corrupted or structurally invalid file is moved aside to `<file>.corrupt-<yyyymmdd-hhmmss>` (`-2`, `-3`, … when that name is taken) by `storage::quarantineFile()`, so an earlier quarantined file is never overwritten, and the status is `Corrupted`; the app starts with defaults. The time comes from the `IClock` passed as the last constructor argument (`SettingsStore(path, schemaVersion = 1, clock = systemClock())`). If the file cannot be moved, a warning is logged and the status is still `Corrupted`.
 - A file with a **newer** schema version is read; a warning is logged and the newer version number is kept so a downgrade does not rewrite it as older.
 
 ### App-wide store

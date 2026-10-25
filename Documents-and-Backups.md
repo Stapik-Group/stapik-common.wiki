@@ -51,7 +51,7 @@ stapik::document::DocumentFile<Budget> file(path, std::move(migrator) /*, clock 
 
 Written with `writeFileAtomically` ([Storage and Files](Storage-and-Files)), indented, with a trailing newline. A file **without** the envelope (an older, unversioned format) is read as a bare document: version 0 if a migration step from 0 is registered, otherwise the current version.
 
-A file that is not valid JSON, or whose content fails `fromJson`, is renamed by `load()` to `<file>.corrupt-<timestamp>` so it is never overwritten (`NewerVersion` and `MigrationFailed` files are left in place). The time shown for a backup is the modification time of the backup file.
+A file that is not valid JSON, or whose content fails `fromJson`, is renamed by `load()` to `<file>.corrupt-<timestamp>` (`-2`, `-3`, … if that name is taken; see `quarantineFile` in [Storage and Files](Storage-and-Files#quarantine--quarantinefile)) so it is never overwritten (`NewerVersion` and `MigrationFailed` files are left in place). The time shown for a backup is the modification time of the backup file.
 
 ## Backups
 

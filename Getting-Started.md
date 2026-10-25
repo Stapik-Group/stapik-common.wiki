@@ -15,7 +15,7 @@
 | libsecret | 1.x, optional (Linux) | without it the cloud API key falls back to a plain file |
 | libx11 | optional (Linux) | without it the window position is not remembered |
 
-Windows is built with MSYS2 (UCRT64 or MINGW64), see TODO.
+Windows is built with MSYS2 (UCRT64 or MINGW64), see [Packaging Windows](Packaging-Windows).
 
 ## Adding the library to an app
 
@@ -38,7 +38,7 @@ Headers are included as `#include <stapik/<module>/<Header>.hpp>`.
 
 ### Flatpak and installed-package builds
 
-When the library is installed (`STAPIK_COMMON_INSTALL_PACKAGE`, on by default only for a top-level build) an application can use `find_package(stapikcommon)`. For offline builds, declare the dependency with `FIND_PACKAGE_ARGS`; see TODO.
+When the library is installed (`STAPIK_COMMON_INSTALL_PACKAGE`, on by default only for a top-level build) an application can use `find_package(stapikcommon)`. For offline builds, declare the dependency with `FIND_PACKAGE_ARGS`; see [Packaging Linux](Packaging-Linux).
 
 ## Declaring an application
 
@@ -54,7 +54,7 @@ stapik_add_application(
 )
 ```
 
-Common arguments: `NAME`, `DISPLAY_NAME`, `DESCRIPTION`, `VERSION`, `APPLICATION_ID`, `RESOURCES_DIRECTORY`, `PACKAGING_DIRECTORY`, `MAINTAINER`, `HOMEPAGE`, `LICENSE`, `SOURCES`, `LINK_LIBRARIES`, `DESKTOP_CATEGORIES`, `LOCALIZED_NAMES`, `KEYWORDS`, `MIME_TYPES` (full list in `cmake/StapikApp.cmake`). It also generates `stapik/app/version.hpp`, see TODO).
+Common arguments: `NAME`, `DISPLAY_NAME`, `DESCRIPTION`, `VERSION`, `APPLICATION_ID`, `RESOURCES_DIRECTORY`, `PACKAGING_DIRECTORY`, `MAINTAINER`, `HOMEPAGE`, `LICENSE`, `SOURCES`, `LINK_LIBRARIES`, `DESKTOP_CATEGORIES`, `LOCALIZED_NAMES`, `KEYWORDS`, `MIME_TYPES` (full list in `cmake/StapikApp.cmake`). It also generates `stapik/app/version.hpp` ([Application Lifecycle](Application-Lifecycle)).
 
 ## Building and testing the library
 
@@ -64,7 +64,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Tests use GoogleTest 1.17 (system package if found, otherwise downloaded). See TODO for sanitizers and coverage.
+Tests use GoogleTest 1.17 (system package if found, otherwise downloaded). See [Quality and Testing](Quality-and-Testing) for sanitizers and coverage.
 
 ## CMake options
 
@@ -72,7 +72,7 @@ Tests use GoogleTest 1.17 (system package if found, otherwise downloaded). See T
 |--------|---------|---------|
 | `STAPIK_COMMON_BUILD_TESTS` | `OFF` | build the unit tests |
 | `STAPIK_COMMON_INSTALL_PACKAGE` | `ON` for a top-level build | install library, headers and CMake package files |
-| `STAPIK_ENABLE_ASAN` / `UBSAN` / `TSAN` / `COVERAGE` | `OFF` | instrumentation, see TODO |
+| `STAPIK_ENABLE_ASAN` / `UBSAN` / `TSAN` / `COVERAGE` | `OFF` | instrumentation, see [Quality and Testing](Quality-and-Testing) |
 | `STAPIK_WARNINGS_AS_ERRORS` | `OFF` | add `-Werror` to Stapik targets (CI) |
 | `STAPIK_WINDOWS_SIGN` | `OFF` | sign the Windows executable and installer |
 | `STAPIK_WINDOWS_CONSOLE` | `OFF` | keep a console window in Windows builds |

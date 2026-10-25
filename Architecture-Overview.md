@@ -71,7 +71,8 @@ Check the header before assuming a namespace.
 ## Threading
 
 - GTK and all signals live on the main thread.
-- `BackgroundTaskRunner` runs work on one worker thread and delivers the result back on the main loop. `postToMainThread()` is the hand-off primitive.
+- `BackgroundTaskRunner` runs its tasks one after another on the shared `ThreadPool` (at most 4 threads for the whole process) and delivers the result back on the main loop. `postToMainThread()` is the hand-off primitive.
+- Destroying a runner cancels the task it is running; long operations poll `task::isCancellationRequested()` ([Core Utilities](Core-Utilities#background-tasks)).
 - `AsyncSyncScheduler` does network work off-thread; its signals fire on the main thread.
 - The logger serializes sink calls under its own lock.
 - Run ThreadSanitizer for anything touching these classes ([Quality and Testing](Quality-and-Testing)).

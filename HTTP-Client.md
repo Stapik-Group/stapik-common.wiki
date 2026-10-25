@@ -21,9 +21,10 @@ if (!response)
 
 - **Any HTTP response is a success**, whatever its status. Only a request that got no response at all (connection, TLS, timeout, body above `maxResponseBytes`) is a `TransportError`, returned as a `Result` ([Core Utilities](Core-Utilities#results-and-errors)).
 - **Three time limits** per request: `connectTimeout` (10 s), `stallTimeout` (30 s without data), `timeout` (30 s overall). `NO_TIMEOUT` removes the overall limit — used for large transfers such as asset uploads.
-- `onProgress` receives bytes sent/received; `isCancelled` is polled during the transfer, and returning `true` aborts with a `TransportError` whose `cancelled` is set. Both run on the thread that called `send()`.
+- `onProgress` receives bytes sent/received; `isCancelled` is polled during the transfer, and returning `true` aborts with a `TransportError` whose `cancelled` is set. Both run on the thread that called `send()`. The cloud clients fill `isCancelled` themselves (`task::cancellationCheck()`), so a request ends early when the `BackgroundTaskRunner` it runs on is destroyed ([Cloud Storage](Cloud-Storage#exceptions)).
 - `Response::retryAfter` is the parsed `Retry-After` header (seconds or an HTTP date as a delay).
-- `RequestBody` is `NoBody`, raw `Bytes` or one `MultipartFile`.
+- Every thread keeps one libcurl handle and resets it after each request, so consecutive requests of a thread reuse the connection, the TLS session and the DNS answer; the requests of the shared background pool talk to the cloud over a few warm connections. A request made while the thread's handle is busy (from inside a progress callback) gets a handle of its own.
+- `RequestBody` is `NoBody`, raw `Bytes` or one `MultipartFile`. `MultipartFile::content` is a `std::span` view: libcurl reads the upload straight from the caller's buffer instead of copying it, so the buffer has to stay alive until `send()` returns, and a recorded request must not outlive it.
 - Headers: a `User-Agent` set on the request wins; otherwise `<internalName>/<version>` from `AppInfo` (`app::userAgentOf()`), or `stapik-common` before `AppContext` is initialized.
 
 ## Default client
